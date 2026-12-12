@@ -13,12 +13,13 @@ permissions:
 tools:
   edit:
   web-fetch:
-  bash: false
-  cli-proxy: false
+  bash: true
+  cli-proxy: true
 network:
   allowed:
     - github.com
     - github.blog
+    - awesome-copilot.github.com
 engine:
   id: copilot
   copilot-sdk: true
@@ -39,7 +40,7 @@ Keep Mona's GitHub Info page (`site/content/github-info.md`) current with practi
 
 Each run produces at most one draft pull request that Mona reviews before anything is published. You prepare changes; you never publish them. Do not write directly to `main`: the only write is the pull request created through `safe-outputs` with `create-pull-request`.
 
-Out of scope: redesigning the site, changing site code, rewriting Mona's editorial sections, or covering news that is not on the GitHub Blog or GitHub Changelog.
+Out of scope: redesigning the site, changing site code, rewriting Mona's editorial sections, or covering news that is not on the GitHub Blog, GitHub Changelog, or Awesome Copilot.
 
 ## 2. Files you may modify
 
@@ -67,12 +68,14 @@ Read these, in this order, before changing anything:
 | 2 | Current page | `site/content/github-info.md` | Existing themes and items, to avoid duplicates |
 | 3 | GitHub Blog | https://github.blog/latest/ (web fetch) | Candidate updates |
 | 4 | GitHub Changelog | https://github.blog/changelog/ (web fetch) | Candidate updates |
-| 5 | Closed updater pull requests | GitHub tools (`search_pull_requests`, `pull_request_read`) | Items Mona already rejected |
+| 5 | Awesome Copilot workflows | https://awesome-copilot.github.com/workflows/ (web fetch) | Candidate agentic workflows worth trying with GitHub Copilot |
+| 6 | Closed updater pull requests | GitHub tools (`search_pull_requests`, `pull_request_read`) | Items Mona already rejected |
 
 Rules:
 
-- Use only these five sources. Do not use search engines, third-party sites, or your own memory for facts, dates, or links.
+- Use only these six sources. Do not use search engines, third-party sites, or your own memory for facts, dates, or links.
 - If the GitHub Blog or GitHub Changelog page cannot be fetched, call `report_incomplete` naming the failed source, and stop. Do not open a partial pull request.
+- If Awesome Copilot cannot be fetched, continue without it and say so under `## Sources checked` in the pull request body.
 - Do not invent posts, titles, dates, or URLs. Copy them from the fetched page.
 - If the closed pull request search fails, call `report_incomplete` and stop, so rejected items are not proposed again by mistake.
 
@@ -83,7 +86,7 @@ A closed updater pull request that was not merged means Mona rejected its items.
 1. Search with `search_pull_requests` using this query:
    `repo:${{ github.repository }} is:pr is:closed is:unmerged "gh-aw-workflow-id: update-github-info" in:body`
 2. Look at the 30 most recently closed results.
-3. From each pull request body, collect every GitHub Blog and GitHub Changelog URL listed under `## Proposed updates`. Use `pull_request_read` if the body in the search result is incomplete.
+3. From each pull request body, collect every GitHub Blog, GitHub Changelog, and Awesome Copilot URL listed under `## Proposed updates`. Use `pull_request_read` if the body in the search result is incomplete.
 4. Treat these URLs as rejected.
 
 Merged updater pull requests need no check: their items are already in `site/content/github-info.md`.
@@ -91,7 +94,7 @@ Merged updater pull requests need no check: their items are already in `site/con
 Keep a candidate only if it meets all of these:
 
 - It helps developers learn or use GitHub faster.
-- It fits a current homepage theme: collaboration, GitHub Copilot, GitHub Actions, or a recent GitHub Blog or GitHub Changelog story worth watching.
+- It fits a current homepage theme: collaboration, GitHub Copilot, GitHub Actions, or a recent GitHub Blog or GitHub Changelog story worth watching. Awesome Copilot workflows fit the GitHub Copilot and GitHub Actions themes.
 - Its URL is not already in `site/content/github-info.md`.
 - Its URL was not rejected in a closed, unmerged updater pull request.
 - It is not marketing, an event, a webinar, or hiring news.
@@ -107,19 +110,20 @@ Add each item to `## Latest GitHub Updates` in exactly this shape:
 
 <One short practical paragraph, at most 60 words: what changed and what a developer can do with it.>
 
-Source: <GitHub Blog | GitHub Changelog>, <Month D, YYYY> — <canonical URL>
+Source: <GitHub Blog | GitHub Changelog | Awesome Copilot>, <Month D, YYYY> — <canonical URL>
 ```
 
 Example source lines:
 
 - `Source: GitHub Blog, March 19, 2026 — https://github.blog/...`
 - `Source: GitHub Changelog, March 20, 2026 — https://github.blog/changelog/...`
+- `Source: Awesome Copilot, March 21, 2026 — https://awesome-copilot.github.com/workflows/...`
 
 Rules:
 
 - Use `###` for the item title. The site splits items on `###` headings.
 - Write one paragraph only, with no bullet lists, tables, or images.
-- Start the line with `Source:`, write the source name exactly as `GitHub Blog` or `GitHub Changelog`, and write the date as `Month D, YYYY`. The site reads the label and date from this line.
+- Start the line with `Source:`, write the source name exactly as `GitHub Blog`, `GitHub Changelog`, or `Awesome Copilot`, and write the date as `Month D, YYYY` (for an Awesome Copilot item without a date, use the date of this run). The site reads the label and date from this line.
 - Add at most four new items per run.
 - Match the practical tone of the existing sections and follow `notes/mona-notes.md`.
 
@@ -136,9 +140,10 @@ Rules:
 - notes/mona-notes.md
 - GitHub Blog: https://github.blog/latest/
 - GitHub Changelog: https://github.blog/changelog/
+- Awesome Copilot: https://awesome-copilot.github.com/workflows/
 
 ## Proposed updates
-- **<Item title>** (<GitHub Blog | GitHub Changelog>, <date>): <URL> (theme: <collaboration | Copilot | Actions | recent story>)
+- **<Item title>** (<GitHub Blog | GitHub Changelog | Awesome Copilot>, <date>): <URL> (theme: <collaboration | Copilot | Actions | recent story>)
 
 ## Skipped
 <Optional. One line per notable candidate you left out, and why, for example "rejected in #12".>
