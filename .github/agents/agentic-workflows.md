@@ -75,3 +75,7 @@ For general workflow authoring, load
 Load linked specifications only when the selected prompt requires them.
 
 <!-- instruction-prefix-end -->
+
+## Important Notes
+
+When creating or editing agentic workflow files, do not compile them. Only create or update the markdown workflow file.
